@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>METRIX | The Biometric Audit Standard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000000;
+            --accent: #00D2FF;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(148, 163, 184, 0.2);
+            --text-main: #FFFFFF;
+            --text-dim: #94A3B8;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at top right, rgba(0, 210, 255, 0.12), #000000 70%);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 1px; }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        /* --- Status Indicator --- */
+        .status-bar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 0.7rem;
+            color: var(--accent);
+            background: rgba(0, 210, 255, 0.05);
+            padding: 6px 12px;
+            border: 1px solid var(--accent);
+            border-radius: 2px;
+            z-index: 1000;
+        }
+
+        /* --- Hero --- */
+        .hero { 
+            text-align: center; 
+            padding: 140px 20px 100px; 
+            background: url('map.jpg') no-repeat center;
+            background-size: contain;
+        }
+        
+        h1 { 
+            font-size: clamp(2.5rem, 8vw, 4.2rem); 
+            font-weight: 800; 
+            margin-bottom: 25px; 
+            line-height: 1.0;
+            letter-spacing: -2px;
+        }
+
+        .tagline { 
+            font-size: 1.15rem; 
+            font-weight: 300;
+            color: var(--text-dim); 
+            max-width: 750px; 
+            margin: 0 auto 50px; 
+        }
+
+        /* --- Grid --- */
+        .section-label { color: var(--accent); font-size: 0.8rem; margin-bottom: 15px; display: block; }
+        h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 50px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 0; /* Removing padding to let image reach edges */
+            backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .card-content { padding: 35px; }
+
+        .card:hover { 
+            border-color: var(--accent); 
+            transform: translateY(-5px);
+            background: rgba(0, 210, 255, 0.02);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border);
+            filter: brightness(0.7) contrast(1.2);
+        }
+
+        .card h3 { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 1.1rem; margin-bottom: 15px; }
+        .card p { font-size: 0.9rem; color: var(--text-dim); font-weight: 300; }
+
+        /* --- CTA Button --- */
+        .cta-main {
+            font-family: 'JetBrains Mono', monospace;
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 20px 40px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .cta-main:hover { 
+            background: var(--accent);
+            color: #000;
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.4);
+        }
+
+        /* --- Founder --- */
+        .founder-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+            margin-top: 100px;
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .founder-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.1);
+            border: 1px solid var(--accent);
+        }
+
+        .quote { border-left: 2px solid var(--accent); padding-left: 20px; margin: 25px 0; font-style: italic; color: var(--text-main); }
+
+        footer {
+            margin-top: 80px;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            background: rgba(255,255,255,0.01);
+        }
+
+        .specs { display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; color: var(--accent); font-size: 0.75rem; }
+
+        @media (max-width: 768px) {
+    /* Existing mobile fixes */
+    h1 { font-size: 2.2rem; margin-bottom: 15px; }
+    .hero { 
+        padding-top: 120px; 
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('map.jpg') no-repeat center;
+        background-size: cover;
+    }
+    .grid { gap: 30px; padding: 0 10px; }
+    .founder-card { flex-direction: column; text-align: center; gap: 30px; padding: 40px 20px; }
+    .quote { border-left: none; border-top: 2px solid var(--accent); padding-left: 0; padding-top: 15px; }
+    .specs { flex-direction: column; gap: 10px; }
+
+    /* --- THE BRACKET FIXES --- */
+    .status-bar {
+        font-size: 0.6rem; /* Slightly smaller for mobile */
+        padding: 5px 8px;
+        white-space: nowrap; /* Forces the text to stay on one line */
+        top: 10px;
+        right: 10px;
+    }
+
+    .cta-main {
+        font-size: 0.85rem; /* Shrinks the button text slightly */
+        padding: 15px 20px; /* Reduces the wide padding so it fits */
+        white-space: nowrap; /* Prevents the bracket from dropping */
+    }
+}
+    </style>
+</head>
+<body>
+
+    <div class="status-bar mono">SYSTEM_STATUS: [ PHASE_01_ARCHITECTURAL_AUDIT ]</div>
+
+    <section class="hero container">
+        <span class="mono section-label">Protocol Genesis</span>
+        <h1>THE BIOMETRIC AUDIT STANDARD.</h1>
+        <p class="tagline">
+            Neutralising Africa’s ₦1.5 Trillion economic leakage by replacing vulnerable proxies with absolute biological certainty. 
+        </p>
+        <a href="mailto:metrix.africa@gmail.com?subject=Alpha_Node_Registration_Request&body=INIT_METRIX_SECURE_CONNECTION...%0A%0A// ALPHA NODE APPLICATION%0ASYSTEM_IDENTIFICATION: [Insert Business Name Here]%0APRIMARY_TRADE_SECTOR:[Insert Sector, e.g., Retail, Pharmacy, Logistics]%0AMONTHLY_INVENTORY_VOLUME: [Insert Average Monthly Volume]%0ACURRENT_PROXY_SYSTEM: [What do you currently use? e.g., Passwords, Keys, Nothing]%0A%0AAWAITING_ARCHITECT_REVIEW..." class="cta-main mono">
+            [ ENROL_IN_ALPHA_PILOT ]
+        </a>
+    </section>
+
+    <main class="container">
+        <span class="mono section-label">Core Architecture</span>
+        <h2>PROTOCOL PILLARS</h2>
+        
+        <div class="grid">
+            <div class="card">
+                <img src="image1.jpg" class="card-img" alt="Biological Signature">
+                <div class="card-content">
+                    <h3>MULTIMODAL BIOMETRIC SYNTHESIS</h3>
+                    <p>We don't rely on easily spoofed 2D images. Metrix captures real-time facial geometry and voice-print synchronisation to establish absolute biological intent. The proxy trap is eliminated.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="image2.jpg" class="card-img" alt="Sovereign Vault">
+                <div class="card-content">
+                    <h3>ZERO-FAILURE OFFLINE NODES</h3>
+                    <p>Engineered specifically for the friction of African trade. Metrix maintains forensic ledger integrity even in zero-connectivity environments, syncing instantly when network is restored.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="founder-card">
+            <img src="founder.jpg" alt="Architect" class="founder-img">
+            <div style="flex: 2 1 400px;">
+                <span class="mono section-label">Lead Architect</span>
+                <h4 style="font-size: 1.8rem; margin: 0 0 15px 0;">WorshipGod Otsai</h4>
+                <p>Medical Scholar and Systemic Researcher. Applying clinical diagnostic rigour to solve root-cause failure in African economic infrastructure.</p>
+                <p class="quote">"We are building the definitive biometric trust layer for African commerce."</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="specs mono">
+            <span>LATENCY: &lt; 200MS</span>
+            <span>ENCRYPTION: AES-256_SOVEREIGN</span>
+            <span>NODES: RESILIENT_OFFLINE_SYNC</span>
+        </div>
+        <p class="mono" style="font-size: 0.65rem; color: var(--text-dim);">
+            &copy; 2026 METRIX LEDGER SYSTEMS | KANO, NIGERIA
+        </p>
+    </footer>
+
+</body>
+</html>
+
