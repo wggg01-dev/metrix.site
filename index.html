@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -54,7 +54,7 @@
         .hero { 
             text-align: center; 
             padding: 140px 20px 100px; 
-            background: url('map.jpg') no-repeat center;
+            background: url('map.webp') no-repeat center;
             background-size: contain;
         }
         
@@ -168,7 +168,7 @@
     h1 { font-size: 2.2rem; margin-bottom: 15px; }
     .hero { 
         padding-top: 120px; 
-        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('map.jpg') no-repeat center;
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('map.webp') no-repeat center;
         background-size: cover;
     }
     .grid { gap: 30px; padding: 0 10px; }
@@ -191,6 +191,33 @@
         white-space: nowrap; /* Prevents the bracket from dropping */
     }
 }
+
+        /* --- Secondary CTA Button --- */
+        .cta-secondary {
+            font-family: 'JetBrains Mono', monospace;
+            background: transparent;
+            color: #FFFFFF;
+            border: 1px solid #FFFFFF;
+            padding: 20px 40px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .cta-secondary:hover {
+            background: #FFFFFF;
+            color: #000;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .cta-secondary {
+                font-size: 0.85rem;
+                padding: 15px 20px;
+                white-space: nowrap;
+            }
+        }
     </style>
 </head>
 <body>
@@ -206,6 +233,10 @@
         <a href="mailto:metrix.africa@gmail.com?subject=Alpha_Node_Registration_Request&body=INIT_METRIX_SECURE_CONNECTION...%0A%0A// ALPHA NODE APPLICATION%0ASYSTEM_IDENTIFICATION: [Insert Business Name Here]%0APRIMARY_TRADE_SECTOR:[Insert Sector, e.g., Retail, Pharmacy, Logistics]%0AMONTHLY_INVENTORY_VOLUME: [Insert Average Monthly Volume]%0ACURRENT_PROXY_SYSTEM: [What do you currently use? e.g., Passwords, Keys, Nothing]%0A%0AAWAITING_ARCHITECT_REVIEW..." class="cta-main mono">
             [ ENROL_IN_ALPHA_PILOT ]
         </a>
+        <br><br>
+        <a href="https://metrix-appsample.vercel.app" target="_blank" class="cta-secondary mono">
+            [ LAUNCH_ADMIN_SANDBOX ]
+        </a>
     </section>
 
     <main class="container">
@@ -214,14 +245,14 @@
         
         <div class="grid">
             <div class="card">
-                <img src="image1.jpg" class="card-img" alt="Biological Signature">
+                <img src="image1.webp" class="card-img" alt="Biological Signature">
                 <div class="card-content">
                     <h3>MULTIMODAL BIOMETRIC SYNTHESIS</h3>
                     <p>We don't rely on easily spoofed 2D images. Metrix captures real-time facial geometry and voice-print synchronisation to establish absolute biological intent. The proxy trap is eliminated.</p>
                 </div>
             </div>
             <div class="card">
-                <img src="image2.jpg" class="card-img" alt="Sovereign Vault">
+                <img src="image2.webp" class="card-img" alt="Sovereign Vault">
                 <div class="card-content">
                     <h3>ZERO-FAILURE OFFLINE NODES</h3>
                     <p>Engineered specifically for the friction of African trade. Metrix maintains forensic ledger integrity even in zero-connectivity environments, syncing instantly when network is restored.</p>
@@ -230,7 +261,7 @@
         </div>
 
         <section class="founder-card">
-            <img src="founder.jpg" alt="Architect" class="founder-img">
+            <img src="founder.webp" alt="Architect" class="founder-img">
             <div style="flex: 2 1 400px;">
                 <span class="mono section-label">Lead Architect</span>
                 <h4 style="font-size: 1.8rem; margin: 0 0 15px 0;">WorshipGod Otsai</h4>
