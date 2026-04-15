@@ -64,6 +64,24 @@
             margin-bottom: 25px; 
             line-height: 1.0;
             letter-spacing: -2px;
+            min-height: 1.2em;
+        }
+
+        .typed-cursor {
+            display: inline-block;
+            width: 3px;
+            background: var(--accent);
+            margin-left: 6px;
+            vertical-align: baseline;
+            height: 0.85em;
+            position: relative;
+            top: 0.05em;
+            animation: blink 0.75s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0; }
         }
 
         .tagline { 
@@ -226,7 +244,7 @@
 
     <section class="hero container">
         <span class="mono section-label">Protocol Genesis</span>
-        <h1>THE BIOMETRIC AUDIT STANDARD.</h1>
+        <h1><span id="typed-text"></span><span class="typed-cursor" id="cursor"></span></h1>
         <p class="tagline">
             Neutralising Africa’s ₦1.5 Trillion economic leakage by replacing vulnerable proxies with absolute biological certainty. 
         </p>
@@ -282,6 +300,35 @@
         </p>
     </footer>
 
+    <script>
+        (function () {
+            const text = "THE BIOMETRIC AUDIT STANDARD.";
+            const el = document.getElementById("typed-text");
+            const cursor = document.getElementById("cursor");
+            let i = 0;
+            const baseDelay = 55;
+
+            function typeNext() {
+                if (i < text.length) {
+                    el.textContent += text[i];
+                    i++;
+                    // Pause longer at spaces and punctuation for rhythm
+                    const ch = text[i - 1];
+                    const delay = (ch === " " || ch === ".") ? baseDelay * 3 : baseDelay;
+                    setTimeout(typeNext, delay);
+                } else {
+                    // Stop blinking after a beat — cursor stays solid
+                    setTimeout(() => {
+                        cursor.style.animation = "none";
+                        cursor.style.opacity = "0";
+                    }, 1800);
+                }
+            }
+
+            // Small initial pause before typing starts
+            setTimeout(typeNext, 400);
+        })();
+    </script>
 </body>
 </html>
 
